@@ -207,7 +207,8 @@ class Formatter:
 
     def _strip_variable_template_tags(self, line: str) -> str:
         """Replaces tags back with ${ and } respectively."""
-        return re.sub(self._TEMPLATE_VARIABLE_OPENING_TAG + r'\s*(\w+)\s*' + self._TEMPLATE_VARIABLE_CLOSING_TAG,
+        # Stop at the first closing tag since the tags themselves contain only word characters.
+        return re.sub(self._TEMPLATE_VARIABLE_OPENING_TAG + r'\s*(\w+?)\s*' + self._TEMPLATE_VARIABLE_CLOSING_TAG,
                       r'${\1}',
                       line,
                       flags=re.UNICODE)

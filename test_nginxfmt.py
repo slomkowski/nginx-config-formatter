@@ -44,6 +44,10 @@ class TestFormatter(unittest.TestCase):
     def test_collapse_variable1(self):
         self.check_formatting("   lorem ipsum ${ dol   } amet", "lorem ipsum ${dol} amet\n")
 
+    def test_concatenated_template_variables(self):
+        self.check_stays_the_same("env A=${a}_${b};\n")
+        self.check_stays_the_same("env B=${first_name}${last_name}123${suffix};\n")
+
     def test_join_opening_parenthesis(self):
         self.assertEqual(["foo", "bar {", "johan {", "tee", "ka", "}"],
                          self.fmt._join_opening_bracket(("foo", "bar {", "johan", "{", "tee", "ka", "}")))
